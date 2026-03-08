@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Guide - 2-dars: Shakllar bilan ishlash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .code-container { background: #000; border-radius: 8px; padding: 1rem; padding-top: 3.5rem; font-family: 'Fira Code', monospace; position: relative; border: 1px solid #334155; overflow-x: auto; margin-bottom: 1rem; }
+        .code-header { position: absolute; top: 0; left: 0; right: 0; padding: 8px 16px; background: #1E293B; border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid #334155; }
+
+        .teacher-tip { background: rgba(234, 179, 8, 0.1); border-left: 4px solid #eab308; padding: 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+        .pdp-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; border: 1px solid rgba(0, 209, 209, 0.2); letter-spacing: 0.5px; }
+
+        /* PDP Logo Style */
+        .pdp-logo-circle { width: 38px; height: 38px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(0, 209, 209, 0.3); }
+        .pdp-logo-icon { width: 22px; height: 11px; background: #0F172A; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-pdp-cyan flex items-center justify-center text-pdp-cyan shadow-[0_0_10px_rgba(0,209,209,0.2)]">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Teacher<span class="text-orange-400">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">2-dars: Shakllar bilan ishlash</p>
+            </div>
+        </div>
+
+        <!-- O'ng tomondagi PDP Junior Logosi -->
+        <div class="flex items-center gap-3">
+            <div class="flex flex-col items-end leading-none">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="text-pdp-cyan font-bold text-[10px] tracking-tight">Junior</span>
+            </div>
+            <div class="pdp-logo-circle">
+                <div class="pdp-logo-icon">
+                    <span class="text-[7px] text-pdp-cyan font-bold mt-[-1px]">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Objective Section -->
+        <section class="mb-12 bg-gradient-to-br from-slate-800 to-slate-900 p-6 md:p-8 rounded-2xl border border-pdp-cyan/20 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 text-9xl text-slate-700 opacity-20"><i class="fas fa-shapes"></i></div>
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-pdp-cyan"></i> Darsning maqsadi
+            </h2>
+            <p class="text-sm text-gray-300 mb-6 leading-relaxed relative z-10">
+                O'quvchilarga Pygame-da geometrik shakllarni chizish orqali o'yin muhitini yaratishni o'rgatish. Ularga koordinatalar bilan ishlashni va parametrlarni (x, y, width, height, radius) amalda qo'llashni tushuntirish.
+            </p>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Uyga vazifa tekshiruvi -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:00 - 00:10 (10 daqiqa)</span>
+                        <div class="text-blue-400 font-bold text-sm bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">1-qadam</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Uyga vazifani tekshirish</h3>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-pdp-cyan mt-1"></i> <span>Dars 1 dagi Pygame oynasini (450x450, ko'k fon, sarlavha) hamma bajarganini tekshiring.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-pdp-cyan mt-1"></i> <span>Kutubxona yuklanishi (init) va Game Loop (while) mantiqini qisqa so'rab o'ting.</span></li>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Slayd bo'yicha mavzu (To'rtburchak va Update) -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pdp-cyan"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-pdp-cyan shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:10 - 00:45 (35 daqiqa)</span>
+                        <div class="text-pdp-cyan font-bold text-sm bg-pdp-cyan/10 px-4 py-1.5 rounded-full border border-pdp-cyan/20">2-qadam</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Slayd bo'yicha mavzuni o'tish</h3>
+
+                    <div class="space-y-6 text-sm text-gray-400">
+                        <p><b>Slayd 2:</b> Nega shakllar kerakligini tushuntiring. Ping Pong misolida har bir element geometrik shakl ekanini ko'rsating.</p>
+
+                        <p><b>Slayd 3-4 (Eng muhim nuqta):</b> <code>pygame.draw.rect</code> kodini yozganda ekran o'zgarmasligini (qora qolishini) ko'rsating va Slady 4 dagi <code>pygame.display.update()</code> zaruriyatini tushuntiring.</p>
+
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                            <h4 class="font-bold text-white mb-2"><i class="fas fa-bullseye text-red-500 mr-2"></i> Koordinata Tizimi (Slayd 5-6)</h4>
+                            <p class="text-xs">To'rtburchak chizishda (x, y) nuqtasi uning <b>yuqori-chap burchagi</b> ekanligini urg'ulab ayting. Bu talabalar uchun yangilik bo'ladi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Tanaffus -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-400"></div>
+                <div class="bg-gradient-to-r from-orange-500/10 to-orange-500/5 border border-orange-500/20 p-5 rounded-2xl flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-xl text-orange-400"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-orange-300 uppercase tracking-widest">Tanaffus</span>
+                            <span class="text-xs text-orange-400/60">Miyani dam oldirish</span>
+                        </div>
+                    </div>
+                    <span class="text-sm px-4 py-1.5 bg-orange-500/20 rounded-lg text-orange-400 font-bold tracking-widest border border-orange-500/30">5 daqiqa</span>
+                </div>
+            </div>
+
+            <!-- STEP 4: Mavzuni qolgani (Aylana, Chiziq, Ko'pburchak) -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-purple-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-purple-500 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2 bg-purple-500/10 text-purple-400 border-purple-500/30"><i class="far fa-clock"></i> 00:50 - 01:20 (30 daqiqa)</span>
+                        <div class="text-purple-400 font-bold text-sm bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">4-qadam</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Mavzuni qolganini tushuntirish</h3>
+
+                    <div class="space-y-4 text-sm text-gray-400">
+                        <p><b>Slayd 7-8 (Aylana va Chiziq):</b> Aylanada markaz va radius, Chiziqda boshlang'ich va tugash nuqtasi borligini tushuntiring. Slaydlardagi interaktiv tooltiplardan foydalaning.</p>
+
+                        <div class="teacher-tip">
+                            <h4 class="text-yellow-500 font-bold text-sm mb-1"><i class="fas fa-magic"></i> "Bo'yash siri" (Slayd 11):</h4>
+                            <p class="text-xs text-yellow-200/80">Agar oxiridagi <b>width</b> parametrini yozmasak, Pygame shaklni to'liq bo'yab qo'yadi. Bu talabalar uchun eng yoqimli "trick" hisoblanadi.</p>
+                        </div>
+
+                        <p><b>Slayd 10 (Ko'pburchak):</b> <code>pygame.draw.polygon</code> uchun nuqtalar ro'yxatini (List) to'g'ri berish kerakligini doskada misol qilib yozib bering.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Kahoot -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-yellow-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-t-4 border-yellow-500 bg-yellow-500/5 shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="pdp-badge flex items-center gap-2"><i class="fas fa-trophy text-yellow-500"></i> 01:20 - 01:30 (10 daqiqa)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Kahoot! Test</h3>
+                    <p class="text-sm text-gray-400 mb-4 italic">Talabalarning bilimini mustahkamlash uchun tezkor savollar:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-gray-300 font-medium">
+                        <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">1. To'rtburchak (x, y) nuqtasi qaysi burchakni bildiradi?</div>
+                        <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">2. update() komandasi nima uchun kerak?</div>
+                        <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">3. Aylana radiusi nima?</div>
+                        <div class="p-3 bg-slate-800 rounded-lg border border-slate-700">4. Shakl ichini qanday bo'yaymiz?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6: Uyga vazifa -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pink-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-t-4 border-pink-500 bg-gradient-to-b from-pink-500/5 to-transparent shadow-xl text-left">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-home text-pink-500 mr-2"></i> Uyga vazifani berish va tushuntirish</h3>
+
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700 mb-4">
+                        <h4 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                            <i class="fas fa-tasks text-orange-400"></i> Asosiy Topshiriqlar (Slayd 14):
+                        </h4>
+                        <ul class="text-sm text-gray-400 space-y-3 list-decimal ml-5 marker:text-pink-500">
+                            <li>X=250, Y=10 bo'lgan 70x70 qizil to'rtburchak va diagonal qizil chiziq chizish.</li>
+                            <li>Barcha o'rganilgan shakllardan foydalanib <b>Stickman (Odamcha)</b> chizish. (Boshi - Circle, Badani - Line, Og'zi - Rect).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-500/10 p-4 rounded-xl border border-indigo-500/30">
+                        <h5 class="font-bold text-indigo-400 text-xs uppercase mb-2">Qo'shimcha (Extra) vazifa:</h5>
+                        <p class="text-xs text-gray-400 italic italic">Talabalar o'zlari xohlagan murakkabroq obyektni (Masalan: Robot yoki Uy) geometrik shakllar yordamida yasashlari kerak.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 text-xs border-t border-slate-800 bg-slate-900/50">
+        <p class="font-bold tracking-widest">&copy; 2026 PDP JUNIOR | ACADEMIC DEPARTMENT</p>
+    </footer>
+
+</body>
+</html>
